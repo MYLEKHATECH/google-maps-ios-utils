@@ -25,6 +25,16 @@ let package = Package(
     .library(
       name: "GoogleMapsUtils",
       targets: ["GoogleMapsUtils", "GoogleMapsUtilsObjC"]),
+    // A dedicated product for the Objective-C target. Xcode's Swift Package
+    // Manager integration only wires up clang module search paths for the
+    // product's consumer, and consumers that only need the Objective-C API
+    // (e.g. plugins bridging a single-product, multi-target package from a
+    // second, unrelated Swift package) were unable to resolve
+    // `@import GoogleMapsUtilsObjC;` or angle-bracket header imports of its
+    // headers when only depending on the bundled "GoogleMapsUtils" product.
+    .library(
+      name: "GoogleMapsUtilsObjC",
+      targets: ["GoogleMapsUtilsObjC"]),
   ],
   dependencies: [
     .package(
